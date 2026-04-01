@@ -5,7 +5,15 @@ const path = require('path');
 const multer = require('multer');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
-const Database = require('./database');
+// 支持 PostgreSQL (Render) 和 SQLite (本地)
+let Database;
+if (process.env.DATABASE_URL) {
+  console.log('✅ 使用 PostgreSQL 数据库');
+  Database = require('./database-pg');
+} else {
+  console.log('✅ 使用 SQLite 数据库');
+  Database = require('./database');
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
